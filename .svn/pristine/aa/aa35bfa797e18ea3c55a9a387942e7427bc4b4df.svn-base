@@ -1,0 +1,27 @@
+#include <iostream>
+#include <cassert>
+#include "string.hpp"
+
+//===========================================================================
+int main()
+{
+
+    {
+        // Setup
+        String st1;
+        String t1("String");
+        String st2;
+        String t2("Yoda");
+        // Test
+        std::cout << "Type \"String\":";
+        std::cin >> st1;
+        std::cout << "Type \"Yoda\":";
+        std::cin >> st2;
+        // Verify Visually
+        assert(st1 == t1);
+        assert(st2 == t2);
+    }
+
+    std::cout << "Done testing Input." << std::endl;
+    return 0;
+}

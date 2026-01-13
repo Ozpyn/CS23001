@@ -1,0 +1,16 @@
+Use the profiler on the sort program and report on which functions take the longest. 
+How long do they take? 
+Why do you think they're slow?
+
+What function in the sort program took the longest and give 
+a small explanation (a few sentences) as to why this 
+function(or functions) are bottle necks.
+
+bubble_sort took the longest. 
+selection_sort was next.
+quick_sort was the fastest. (Literally being reported as taking no time at all)
+
+Because of how bubble sort is programmed, it is constantly swapping individual objects to get the correct order. 
+As a result of it constantly swapping only 2 objects, it has to make multiple passes, meaning the larger the dataset,
+the exponentially longer the sort program will take. (This time it made about a trillion loops) 
+The only slower method of sorting I can think of is bogo sort.

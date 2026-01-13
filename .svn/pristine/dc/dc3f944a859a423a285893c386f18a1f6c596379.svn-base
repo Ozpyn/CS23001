@@ -1,0 +1,248 @@
+/**
+ * Gabriel (ozpyn) Mingle
+ * string
+ * CS 23001
+ */
+
+#include "string.hpp"
+#include <iostream>
+String::String() // Empty string; Could probably also clear a String Object
+{
+    for (int i = 0; i < capacity(); i++)
+    {
+        str[i] = '\0';
+    }
+}
+String::String(char ch) // String('x')
+{
+    for (int i = 0; i < capacity(); i++)
+    {
+        str[i] = '\0';
+    }
+    str[0] = ch;
+}
+String::String(const char chrArr[]) // String("abcd")
+{
+    for (int i = 0; i < capacity(); i++)
+    {
+        str[i] = '\0';
+        if (chrArr[i] != '\0')
+        {
+            str[i] = chrArr[i];
+        }
+    }
+}
+// String::String(const String &aStr) // Copy Constructor
+// {
+//     for (int i = 0; i < capacity(); i++)
+//     {
+//         str[i] = aStr[i];
+//     }
+// }
+
+int String::capacity() const // Max chars that can be stored
+{
+    return STRING_SIZE;
+}
+int String::length() const // Number of char in string
+{
+    int num = 0;
+    for (int i = 0; i < capacity(); i++)
+    {
+        if (str[i] != '\0')
+        {
+            num++;
+        }
+        else
+        {
+            return num;
+        }
+    }
+    return num;
+}
+char &String::operator[](int index) // Accessor/Modifier
+{
+    char *ptr;
+    ptr = &str[index];
+    return *ptr;
+}
+char String::operator[](int index) const // Accessor
+{
+    return str[index];
+}
+
+String &String::operator+=(const String &addStr) // Concatenation
+{
+    String temp;
+    for (int i = 0; i < length(); i++)
+    {
+        temp[i] = str[i];
+    }
+    for (int j = 0; j < addStr.length(); j++)
+    {
+        temp[j + length()] = addStr[j];
+    }
+    for (int k = 0; k < temp.length(); k++)
+    {
+        str[k] = temp[k];
+    }
+    return *this;
+}
+bool String::operator==(const String &compStr) const
+{
+    bool isEqual = true;
+    for (int i = 0; i < capacity(); i++)
+    {
+        if (str[i] != compStr[i])
+        {
+            isEqual = false;
+        }
+    }
+    return isEqual;
+}
+bool String::operator<(const String &compStr) const
+{
+    bool isLess = false;
+    for (int i = 0; i < length(); i++)
+    {
+        if (str[i] < compStr[i])
+        {
+            isLess = true;
+        }
+    }
+    return isLess;
+}
+String String::substr(int start, int end) const // Sub from staring to ending positions
+{
+    String sub('\0');
+    for (int i = start; i <= end; i++)
+    {
+        sub[i - start] = str[i];
+    }
+    return sub;
+}
+int String::findch(int index, char ch) const // Location of charater starting at a position
+{
+    int foundAt = -1;
+    for (int i = index; i < length(); i++)
+    {
+        char temp = str[i]; // Get char at i and assign
+        if (ch == temp)
+        {
+            foundAt = i;
+        }
+    }
+    return foundAt;
+}
+int String::findstr(int index, const String &givStr) const // Location of string starting at a position
+{
+    int posStart = findch(index, givStr[0]);
+    bool exists = (posStart != -1); // Looks for the first character of the given String to avoid an out of bounds error.
+    if (exists)                     // Avoids a possible out of bounds error
+    {
+        for (int i = 0; i < givStr.length(); i++)
+        {
+            if (findch((posStart + i), givStr[i]) == -1) // Makes sure that every character in the given array exists in proper order
+            {
+                exists = false;
+            }
+        }
+    }
+    return posStart;
+}
+
+std::istream &operator>>(std::istream &in, String &word) // NEEDS EDITING
+{
+    char ch;
+    int index = 0;
+    do
+    {
+        in.get(ch);
+        if (ch != '\0')
+        {
+            word[index] = ch;
+            index++;
+        }
+        else
+        {
+            break;
+        }
+    } while (!in.eof());
+    return in;
+}
+std::ostream &operator<<(std::ostream &out, const String &word)
+{
+    for (int i = 0; i <= word.length(); i++)
+    {
+        if (word[i] != '\0')
+        {
+            out << word[i];
+        }
+    }
+    return out;
+}
+
+String operator+(String a, const String &b) // Acts as concatenation
+{
+    String final;
+    for (int i = 0; i < a.length(); i++)
+    {
+        if (a[i] != '\0')
+        {
+            final[i] = a[i];
+        }
+        else
+        {
+            break;
+        }
+    }
+    for (int j = 0; j < b.length(); j++)
+    {
+        if (b[j] != '\0')
+        {
+            final[final.length()] = b[j];
+        }
+        else
+        {
+            break;
+        }
+    }
+    final[final.length()] = '\0';
+    return final;
+}
+bool operator==(const char ch[], const String &st)
+{
+    String temp(ch);
+    return (st == temp);
+}
+bool operator==(char ch, const String &st)
+{
+    String temp(ch);
+    return (st == temp);
+}
+bool operator<(const char ch[], const String &st)
+{
+    String temp(ch);
+    return (temp < st);
+}
+bool operator<(char ch, const String &st)
+{
+    String temp(ch);
+    return (temp < st);
+}
+bool operator<=(const String &a, const String &b)
+{
+    return ((a < b) || (a == b));
+}
+bool operator!=(const String &a, const String &b)
+{
+    return !(a == b);
+}
+bool operator>=(const String &a, const String &b)
+{
+    return ((a > b) || (a == b));
+}
+bool operator>(const String &a, const String &b)
+{
+    return !(a <= b);
+}

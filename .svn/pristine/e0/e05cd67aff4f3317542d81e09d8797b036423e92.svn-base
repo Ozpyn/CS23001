@@ -1,0 +1,68 @@
+#include <iostream>
+#include <cassert>
+#include "string.hpp"
+#include <vector>
+
+//===========================================================================
+int main()
+{
+    {
+        // Setup
+        String str1("Ur  Mum Gae lol");
+        char ch = ' ';
+        // Test
+        std::vector<String> stringVector = str1.split(ch);
+        // Verify
+        assert(stringVector[0] == "Ur");
+        assert(stringVector[1] == "");
+        assert(stringVector[2] == "Mum");
+        assert(stringVector[3] == "Gae");
+        assert(stringVector[4] == "lol");
+    }
+    {
+        // Setup
+        String str1("*Family*Feud");
+        char ch = '*';
+        // Test
+        std::vector<String> stringVector = str1.split(ch);
+        // Verify
+        assert(stringVector[0] == "");
+        assert(stringVector[1] == "Family");
+        assert(stringVector[2] == "Feud");
+    }
+    {
+        // Setup
+        String str1("This-String-is-to-test-long-vectors");
+        char ch = '-';
+        // Test
+        std::vector<String> stringVector = str1.split(ch);
+        // Verify
+        assert(stringVector[0] == "This");
+        assert(stringVector[1] == "String");
+        assert(stringVector[2] == "is");
+        assert(stringVector[3] == "to");
+        assert(stringVector[4] == "test");
+        assert(stringVector[5] == "long");
+        assert(stringVector[6] == "vectors");
+    }
+    {
+        // Setup
+        String str1("+has++many++empty++spaces+");
+        char ch = '+';
+        // Test
+        std::vector<String> stringVector = str1.split(ch);
+        // Verify
+        assert(stringVector[0] == "");
+        assert(stringVector[1] == "has");
+        assert(stringVector[2] == "");
+        assert(stringVector[3] == "many");
+        assert(stringVector[4] == "");
+        assert(stringVector[5] == "empty");
+        assert(stringVector[6] == "");
+        assert(stringVector[7] == "spaces");
+        assert(stringVector[8] == "");
+    }
+
+    std::cout << "Done testing Split." << std::endl;
+    return 0;
+}

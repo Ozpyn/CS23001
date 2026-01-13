@@ -1,0 +1,22 @@
+#include <iostream>
+#include <cassert>
+#include "string.hpp"
+
+//===========================================================================
+int main()
+{
+
+    {
+        // Setup
+        String a("Object");
+        // Test
+        String final = a;
+        a = final;
+        // Verify
+        assert(final == "Object");
+        assert(a == "Object");
+    }
+
+    std::cout << "Done testing Copy Constructor." << std::endl;
+    return 0;
+}

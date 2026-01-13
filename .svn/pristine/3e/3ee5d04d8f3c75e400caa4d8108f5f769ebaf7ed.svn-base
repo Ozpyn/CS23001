@@ -1,0 +1,32 @@
+//  Stack class test program
+//
+//  Tests: Assign
+//
+
+#include "stack.hpp"
+#include <cassert>
+#include <iostream>
+
+//===========================================================================
+int main()
+{
+    {
+        // S
+        stack<int> intStack;
+        stack<int> intStack2;
+        intStack.push(3);
+        intStack.push(6);
+        // T
+        intStack2 = intStack;
+        int a = intStack.pop();
+        int b = intStack.pop();
+        int c = intStack2.pop();
+        int d = intStack2.pop();
+        // V
+        assert(a == c);
+        assert(b == d);
+
+        std::cout << "Done testing Assign." << std::endl;
+        return 0;
+    }
+}

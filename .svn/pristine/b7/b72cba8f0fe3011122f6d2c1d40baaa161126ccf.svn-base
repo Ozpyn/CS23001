@@ -1,0 +1,17 @@
+#include <iostream>
+#include <cassert>
+#include "string.hpp"
+
+//===========================================================================
+int main()
+{
+
+    {
+        // Setup
+        // Test
+        // Verify
+    }
+
+    std::cout << "Done testing Input." << std::endl;
+    return 0;
+}

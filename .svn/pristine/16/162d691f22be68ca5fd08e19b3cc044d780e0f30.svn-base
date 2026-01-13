@@ -1,0 +1,41 @@
+// File: utilities.cpp
+// Programmer: Gabriel Mingle nclude "utilites.hpp"
+//
+
+#include "utilities.hpp"
+#include <iostream>
+#include "stack.hpp"
+#include "../string/string.hpp"
+
+//
+
+String infixToPostfix(String inFix)
+{
+    stack<String> convStack;
+    int start = 0, end = inFix.findch(start, ' ');
+    String token = inFix.substr(start, end - 1);
+    while(token != ";")
+    {
+        if (token == ")")
+        {
+            String right = convStack.pop();
+            String oper = convStack.pop();
+            String left = convStack.pop();
+            convStack.push(left + right + oper);
+        }
+        else
+        {
+            if (token != "(")
+            {
+                convStack.push(token);
+            }
+        }
+        start = end + 1;
+        end = inFix.findch(start, ' ');
+        token = inFix.substr(start, end - 1);
+        if(end == -1){
+            token = inFix.substr(inFix.findch(0, ';'),inFix.findch(0,';'));
+        }
+    }
+    return convStack.top();
+}

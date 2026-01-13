@@ -1,0 +1,39 @@
+#include <iostream>
+#include "bigint.hpp"
+
+bigint::bigint()
+{
+	for (int a = CAPACITY - 1; a > 0; a--)
+	{
+		bigIntArray[a] = 0;
+	}
+}
+bigint::bigint(int num)
+{
+	for (int a = CAPACITY - 1; a > 0; a--)
+	{
+		bigIntArray[a] = num % 10;
+		num /= 10;
+	}
+}
+bigint::bigint(const char num[] )
+{
+	bigint();
+	int end = 0;
+	while(num[end] != 0)
+	{
+		++end;
+	}
+	
+	for (int a = 0; a < end - 1; a++)
+	{
+		char ch = num[a];
+		int intNum;
+		intNum = int(ch) - int('0');
+		bigIntArray[CAPACITY - 1 - a] = intNum;
+	}
+}
+void debugPrint(std::ostream&){
+	
+	return;
+};

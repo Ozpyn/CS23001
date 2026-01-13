@@ -1,0 +1,101 @@
+// File: utilities.cpp
+// Programmer: Gabriel Mingle nclude "utilites.hpp"
+//
+
+#include "utilities.hpp"
+#include <iostream>
+#include <vector>
+#include "stack.hpp"
+#include "../string/string.hpp"
+
+String infixToPostfix(String inFix)
+{
+    stack<String> convStack;
+    std::vector<String> tokens = inFix.split(' ');
+    int pos = 0;
+    String token = tokens[pos];
+    String final;
+    char space = ' ';
+    while (pos < (int)tokens.size() - 1)
+    {
+        if (token[0] == ')')
+        {
+            String right = convStack.pop();
+            String oper = convStack.pop();
+            String left = convStack.pop();
+            final = left + space + right + space + oper;
+            convStack.push(final);
+        }
+        else
+        {
+            if (token[0] != '(')
+            {
+                convStack.push(token);
+            }
+        }
+        pos++;
+        token = tokens[pos];
+    }
+    return convStack.pop();
+}
+
+String evalPostfix(String postFix, std::ostream &out)
+{
+    std::vector<String> pfVec = postFix.split(' ');
+    stack<String> s;
+    int pos = 0;
+    while (pos < (int)pfVec.size())
+    { // For each token in the postfix expression
+        String t = pfVec[pos];
+        // std::cerr << t;
+        pos++;
+        if (isOperator(t))
+        { // If an operator
+            String rhs = s.pop();
+            String lhs = s.pop();
+            out << "LOAD " << lhs << std::endl;
+            String ev = eval(lhs, t, rhs, out);
+            out << "STOR " << ev << std::endl;
+            s.push(ev); // Push the result of subexpression
+        }
+        else
+        { // Must be operand so push it
+            s.push(t);
+        }
+    }
+    return s.pop(); // Final result is on TOS
+}
+
+bool isOperator(String str)
+{
+    char ch = str[0];
+    if (ch == '+' || ch == '-' || ch == '/' || ch == '*')
+        return true;
+    return false;
+}
+
+String eval(String left, String oper, String right, std::ostream &out)
+{
+    String retStr;
+    if (oper[0] == '+')
+    {
+        out << "ADDR " << right << std::endl;
+        retStr = left + oper + right;
+    }
+    else if (oper[0] == '-')
+    {
+        out << "SUBR " << right << std::endl;
+        retStr = left + oper + right;
+    }
+    else if (oper[0] == '*')
+    {
+        out << "MULR " << right << std::endl;
+        retStr = left + oper + right;
+    }
+    else
+    {
+        out << "DIVR " << right << std::endl;
+        retStr = left + oper + right;
+    }
+    return retStr;
+}

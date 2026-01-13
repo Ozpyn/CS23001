@@ -1,0 +1,49 @@
+#include <iostream>
+#include <cassert>
+#include "string.hpp"
+
+//===========================================================================
+int main()
+{
+
+    {
+        // Setup
+        String a("Ke");
+        String b("nt");
+        String test("Kent");
+        std::cout << test;
+        std::cout << '\n';
+        // Test
+        String fin = a + b;
+        // Verify
+        assert(fin == "Kent");
+        assert(test == "Kent");
+        assert(fin == test);
+    }
+    {
+        // Setup
+        String a;
+        String b("Stat");
+        String c('e');
+
+        // Test
+        String final = a + b + c;
+        // Verify
+        assert(final == "State");
+    }
+    {
+        // Setup
+        String final("T");
+        String a("Force");
+        // Test
+        String end = final + a;
+        final += a;
+        // Verify
+        assert(final == "TForce");
+        assert(end == "TForce");
+        assert(final == end);
+    }
+
+    std::cout << "Done testing Concatenation." << std::endl;
+    return 0;
+}

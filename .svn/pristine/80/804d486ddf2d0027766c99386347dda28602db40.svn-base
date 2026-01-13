@@ -1,0 +1,48 @@
+Project Grades - Each Milestone out of 100%
+
+P1
+
+M1 - 90 -> regraded. revision #1338
+M2 - 90 -> regraded. revision #1884
+M3 - 100
+
+Bonus - 80 -> should also include a description on how calculated the answer or how to mathematically figure out how many zeroes are there after n!
+
+P2
+
+M1 - 80 ->  Instructors tests fails on multiple tests. capacity() should return STRING_SIZE - 1. One of the
+            instructors test that failed was less than.
+M2 - 100
+M3 - 90 -> regraded.
+M4 - 50
+./logview all <logfile> just prints the contents of the file, it doesn't print the parsing result properly.
+./logview bytes <logfile> doesn't print the number of total bytes transferred. (prints just 0)
+./logview host <logfile> doesn't print out the hosts.
+
+The parsing result is not printed properly, it justs prints character by character from file.
+
+P3
+
+M1 - 80
+Instructor tests couldn't run because of compilation error.
+./stack.hpp:76:44: error: conversion from 'int' to 'const String' is ambiguous
+        bool empty() const { return (tos->data == 0); };
+                                                  ^
+M1_ctor_default.cpp:22:16: note: in instantiation of member function 'stack<String>::empty' requested here
+    assert(stk.empty());
+               ^
+./../string/string.hpp:16:5: note: candidate constructor
+    String(char);              // String('x')
+    ^
+./../string/string.hpp:17:5: note: candidate constructor
+    String(const char[]);      // String("abc")
+    
+M2 - 90
+-10 because no new test dataset added.
+M3 - 
+
+P4
+
+M1 - 
+M2 - 
+M3 - 

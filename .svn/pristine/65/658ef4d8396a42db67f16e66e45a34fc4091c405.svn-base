@@ -1,0 +1,92 @@
+// File: utilities.cpp
+// Programmer: Gabriel Mingle nclude "utilites.hpp"
+//
+
+#include "utilities.hpp"
+#include <iostream>
+#include <vector>
+#include "stack.hpp"
+#include "../string/string.hpp"
+
+String infixToPostfix(String inFix)
+{
+    stack<String> convStack;
+    std::vector<String> tokens = inFix.split(' ');
+    int pos = 0;
+    String token = tokens[pos];
+    String final;
+    char space = ' ';
+    while (pos < (int)tokens.size() - 1)
+    {
+        if (token[0] == ')')
+        {
+            String right = convStack.pop();
+            String oper = convStack.pop();
+            String left = convStack.pop();
+            final = left + right + oper;
+            convStack.push(final);
+        }
+        else
+        {
+            if (token[0] != '(')
+            {
+                convStack.push(token + space);
+            }
+        }
+        pos++;
+        token = tokens[pos];
+    }
+    return convStack.pop();
+}
+
+int evalPostfix(String postFix)
+{
+    std::vector<String> pfVec = postFix.split(' ');
+    stack<String> s;
+    int pos = 0;
+    while (pos < (int)pfVec.size())
+    { // For each token in the postfix expression
+        String t = pfVec[pos];
+        pos++;
+        if (isOperator(t))
+        { // If an operator
+            String rhs = s.pop();
+            String lhs = s.pop();
+            s.push(eval(lhs, t, rhs)); // Push the result of subexpression
+        }
+        else
+        { // Must be operand so push it
+            s.push(t);
+        }
+    }
+    return s.pop().toInt(); // Final result is on TOS
+}
+
+bool isOperator(String str)
+{
+    char ch = str[0];
+    if (ch == '+' || ch == '-' || ch == '/' || ch == '*')
+        return true;
+    return false;
+}
+
+int eval(String left, String oper, String right)
+{
+    if (oper[0] == '+')
+    {
+        return (left.toInt() + right.toInt());
+    }
+    else if (oper[0] == '-')
+    {
+        return (left.toInt() - right.toInt());
+    }
+    else if (oper[0] == '*')
+    {
+        return (left.toInt() * right.toInt());
+    }
+    else
+    {
+        return (int)(left.toInt() / right.toInt());
+    }
+    return 0;
+}

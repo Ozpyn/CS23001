@@ -1,0 +1,6 @@
+// File: utilities.cpp
+// Programmer: Gabriel Mingle nclude "utilites.hpp"
+
+#include "utilities.hpp"
+#include <iostream>
+#include "../string/string.hpp"

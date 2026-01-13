@@ -1,0 +1,16 @@
+// bigint.h
+#ifndef bigint_h
+#define bigint_h
+
+class bigint
+{
+public:
+	const int CAPACITY = 200;
+	int bigIntArray[200];
+
+	bigint();
+	bigint(int);
+	bigint(const char[]);
+};
+
+#endif

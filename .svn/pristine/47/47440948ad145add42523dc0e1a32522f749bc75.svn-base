@@ -1,0 +1,10 @@
+#include "bigint.hpp"
+#include  <iostream>
+
+bigint::bigint(){
+
+}
+
+int bigint::getX() {
+	return 1;
+}

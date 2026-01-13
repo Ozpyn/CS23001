@@ -1,0 +1,65 @@
+//
+//
+// File:        logentry.cpp
+//
+// Version:     1.0
+// Date:
+// Author:      Oz
+//
+// Description: Class implementation for a log entry.
+//
+//
+
+////////////////////////////////////////////////////////////
+#include <iostream>
+#include <vector>
+
+#include "string.hpp"
+#include "logentry.hpp"
+
+//////////////////////////////////////////////////////////
+// REQUIRES:
+// ENSURES:
+//
+LogEntry::LogEntry(String s)
+{
+    // ...
+    std::vector<String> vec = s.split(' ');
+}
+
+//////////////////////////////////////////////////////////
+// REQUIRES:
+// ENSURES: Input is properly stored as a log entry in vector
+//
+std::vector<LogEntry> parse(std::istream &in)
+{
+    std::vector<LogEntry> result;
+
+    return result;
+}
+
+//////////////////////////////////////////////////////////
+// REQUIRES:
+// ENSURES: Print all the logEntry entries (neatly one per line).
+//
+void output_all(std::ostream &out, const std::vector<LogEntry> &)
+{
+}
+
+//////////////////////////////////////////////////////////
+// REQUIRES:
+// ENSURES: Print the host (IP address) for each logEntry (one per line).
+//
+void by_host(std::ostream &out, const std::vector<LogEntry> &)
+{
+}
+
+//////////////////////////////////////////////////////////
+// REQUIRES:
+// ENSURES: Print the total number of bytes (last number) of all the logs.
+//
+int byte_count(const std::vector<LogEntry> &)
+{
+
+    return 0;
+}

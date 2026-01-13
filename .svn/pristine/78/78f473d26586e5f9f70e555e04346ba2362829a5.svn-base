@@ -1,0 +1,36 @@
+/**
+ * Gabriel  Mingle
+ * bigint
+ * CS 23001
+ */
+
+// bigint.h
+#ifndef bigint_h
+#define bigint_h
+
+class bigint
+{
+public:
+	const int CAPACITY = 200;
+	int bigIntArray[200];
+
+	friend bigint operator+(const bigint &, const bigint &);
+	friend bigint operator*(const bigint &, const bigint &);
+
+	friend bool operator==(const bigint &, const bigint &);
+	friend bool operator==(const bigint &, int);
+	bigint &operator=(const bigint &);
+
+	// friend  operator<<(ostream&, const bigint&);
+
+	void debugPrint(std::ostream &) const;
+
+	// Constructors
+	bigint();
+	bigint(int);
+	bigint(const char[]);
+
+private:
+};
+
+#endif

@@ -1,0 +1,111 @@
+/**
+ * Gabriel (ozpyn) Mingle
+ * string
+ * CS 23001
+ */
+
+#include "string.hpp"
+String::String() // Empty string; Can also clear a String Object
+{
+    for (int i = 0; i < capacity(); i++)
+    {
+        str[i] = '\0';
+    }
+}
+String::String(char character) // String('x')
+{
+    for (int i = 0; i < capacity(); i++)
+    {
+        str[i] = '\0';
+    }
+    str[0] = character;
+}
+String::String(const char chrArr[]) // String("abcd")
+{
+    for (int i = 0; i < capacity(); i++)
+    {
+        str[i] = '\0';
+        if (chrArr[i] != '\0')
+        {
+            str[i] = chrArr[i];
+        }
+    }
+}
+
+int String::capacity() const // Max chars that can be stored
+{
+    return STRING_SIZE;
+}
+int String::length() const // Number of char in string
+{
+    int num = 0;
+    for (int i = 0; i < capacity(); i++)
+    {
+        if (str[i] != '\0')
+        {
+            num++;
+        }
+    }
+    return num;
+}
+char &String::operator[](int index) // Accessor/Modifier
+{
+}
+char String::operator[](int index) const // Accessor
+{
+    return str[index];
+}
+
+String &String::operator+=(const String &addStr) // Concatenation
+{
+}
+bool String::operator==(const String &compStr) const
+{
+}
+bool String::operator<(const String &compStr) const
+{
+}
+String String::substr(int start, int end) const // Sub from staring to ending positions
+{
+}
+int String::findch(int index, char ch) const // Location of charater starting at a position
+{
+}
+int String::findstr(int index, const String &fullStr) const // Location of string starting at a position
+{
+}
+
+std::istream &operator>>(std::istream &in, String &word)
+{
+}
+std::ostream &operator<<(std::ostream &out, const String &word)
+{
+}
+
+String operator+(String a, const String &b) // Acts as concatenation
+{
+}
+bool operator==(const char ch[], const String &st)
+{
+}
+bool operator==(char ch, const String &st)
+{
+}
+bool operator<(const char ch[], const String &)
+{
+}
+bool operator<(char ch, const String &)
+{
+}
+bool operator<=(const String &a, const String &b)
+{
+}
+bool operator!=(const String &a, const String &b)
+{
+}
+bool operator>=(const String &a, const String &b)
+{
+}
+bool operator>(const String &a, const String &b)
+{
+}

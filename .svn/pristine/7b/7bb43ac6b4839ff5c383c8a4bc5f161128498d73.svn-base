@@ -1,0 +1,6 @@
+class bigint {
+	public:
+		const int CAPACITY = 200;
+		bigint();
+		int getX();
+};

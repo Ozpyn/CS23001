@@ -1,0 +1,155 @@
+/**
+ * Gabriel  Mingle
+ * bigint
+ * CS 23001
+ */
+
+#include <iostream>
+#include "bigint.hpp"
+
+// Checks if two Big Ints are equal
+bool operator==(const bigint &a, const bigint &b)
+{
+	bool isEqual = true;
+	for (int i = a.CAPACITY - 1; i > 0; i--)
+	{
+		if (a.bigIntArray[i] != b.bigIntArray[i])
+		{
+			isEqual = false;
+		}
+	}
+	return isEqual;
+}
+
+// Checks if a Big Int and an int are equal
+bool operator==(const bigint &a, int b)
+{
+	bigint temp(b);
+	return a == temp;
+}
+
+// Makes target equal source
+bigint &bigint::operator=(const bigint &a)
+{
+	for (int i = CAPACITY - 1; i > 0; i--)
+	{
+		bigIntArray[i] = a.bigIntArray[i];
+	}
+	return *this;
+}
+
+// Institutes a way to add Big Ints
+bigint operator+(const bigint &a, const bigint &b)
+{
+	bigint sum;
+	int temp;
+	for (int i = a.CAPACITY - 1; i > 0; i--)
+	{
+		temp = a.bigIntArray[i] + b.bigIntArray[i] + sum.bigIntArray[i];
+		sum.bigIntArray[i] = temp % 10;
+		sum.bigIntArray[i - 1] = temp / 10;
+	}
+	return sum;
+}
+
+// Allows one to add an int to a Big Int
+bigint operator+(const bigint &a, int b)
+{
+	bigint tempbigint(b);
+	return a + tempbigint;
+}
+
+// Institutes a way to multiply Big Ints
+bigint operator*(const bigint &a, const bigint &b)
+{
+	bigint product;
+	int temp;
+	for (int i = a.CAPACITY - 1; i > 0; i--)
+	{
+		for (int j = b.CAPACITY - 1; j > 0; j--)
+		{
+			int tempPlace = (10 ^ (a.CAPACITY - 1 - i)) * (10 ^ (b.CAPACITY - 1 - j));
+
+			temp = a.bigIntArray[i] * b.bigIntArray[j] * tempPlace;
+			temp += product.bigIntArray[j];
+			product.bigIntArray[j] = temp % (10 * tempPlace);
+			product.bigIntArray[j - 1] = temp / (10 * tempPlace);
+		}
+	}
+	return product;
+}
+
+// Makes a default Big Int filled with zeros
+bigint::bigint()
+{
+	for (int a = CAPACITY - 1; a > 0; a--)
+	{
+		bigIntArray[a] = 0;
+	}
+}
+
+// Converts an int to a Big Int
+bigint::bigint(int num)
+{
+	int tempNum = num;
+	for (int a = CAPACITY - 1; a > 0; a--)
+	{
+		bigIntArray[a] = tempNum % 10;
+		tempNum /= 10;
+	}
+}
+
+// Converts a char array to a Big Int
+bigint::bigint(const char num[])
+{
+	bigint();
+	int end = 0;
+	while (num[end] != 0)
+	{
+		++end;
+	}
+
+	for (int a = 0; a < end - 1; a++)
+	{
+		char ch = num[a];
+		int intNum;
+		intNum = int(ch) - int('0');
+		bigIntArray[CAPACITY - 1 - a] = intNum;
+	}
+}
+
+// Prints every digit of the Big Int
+void bigint::debugPrint(std::ostream &out) const
+{
+	for (int i = 0; i < CAPACITY; i++)
+	{
+		out << bigIntArray[i] << '|';
+		if (i % 80 == 0)
+		{
+			out << "\n";
+		}
+	}
+	out << std::endl;
+}
+
+// Allows for a Big Int to be put in the outstream
+void operator<<(std::ostream &out, const bigint &bi)
+{
+	bool leadZero = true;
+	for (int i = 0; i < bi.CAPACITY - 1; i++)
+	{
+		if (bi.bigIntArray[i] == 0 && leadZero)
+		{
+		}
+		else if (bi.bigIntArray[i] != 0 && leadZero)
+		{
+			leadZero = false;
+			out << bi.bigIntArray[i];
+		}
+		else
+		{
+			out << bi.bigIntArray[i];
+		}
+	}
+	return;
+}

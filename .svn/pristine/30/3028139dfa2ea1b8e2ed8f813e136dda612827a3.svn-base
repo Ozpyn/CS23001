@@ -1,0 +1,22 @@
+#include <iostream>
+#include <cassert>
+#include "string.hpp"
+
+//===========================================================================
+int main()
+{
+
+    {
+        // Setup
+        String s1("California");
+        // Test
+        String fin = s1.substr(4, 7) + '\0';
+        // Verify
+        std::cout << fin;
+        std::cout << '\n';
+        assert(fin == "forn");
+    }
+
+    std::cout << "Done testing Substring." << std::endl;
+    return 0;
+}
